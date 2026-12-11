@@ -42,6 +42,11 @@ const bulkUploadLogs = async (req, res) => {
     const errors = [];
 
     logs.forEach((log, index) => {
+      if (log === null || typeof log !== "object" || Array.isArray(log))
+      {        errors.push(`Row ${index + 1}: must be an object`);
+        return;
+    }
+
       const normalized = {
         actor: String(log.actor || "").trim(),
         role: String(log.role || "").trim(),
